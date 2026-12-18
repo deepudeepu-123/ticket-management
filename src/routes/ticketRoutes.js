@@ -5,6 +5,7 @@ import { authorizeRoles } from "../middleware/roleMiddleware.js";
 import {
   getAllTickets,
   createTicket,
+  assignTicket,
   updateTicketStatus,
   getTicketById
 } from "../controllers/ticketController.js";
@@ -18,6 +19,13 @@ router.post(
   protect,
   authorizeRoles("customer"),
   createTicket
+);
+
+router.patch(
+  "/:id/assign",
+  protect,
+  authorizeRoles("admin"),
+  assignTicket
 );
 
 router.patch(
